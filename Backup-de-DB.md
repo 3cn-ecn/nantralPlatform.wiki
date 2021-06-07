@@ -15,3 +15,4 @@ scp -i nantral_platform.pem ec2-user@nantral-platform.fr:~/nantralPlatform/deplo
 ## Utilisation de la sauvegarde
 
 Transférer le fichier.
+scp 
