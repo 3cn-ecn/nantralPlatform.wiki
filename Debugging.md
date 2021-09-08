@@ -1,3 +1,16 @@
+# Debugging the local server
+
+Local issues can be hard to track down. Don't hesitate to copy paste your issue into Google, you will likely find an answer there.
+
+Here is a checklist of things you should check if you encounter a problem.
+
+Basic checklist:
+- Are you in your virtual environment?
+- Did you install the latest dependencies with `python -m pip install -r requirements.txt`?
+- Did you run `npm run watch` to compile the React code?
+- Did you apply your migrations?
+- Is the server running?
+
 # Debugging the production server
 
 There are several failure points that we can look into to make sure we find the cause for a bug.
