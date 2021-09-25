@@ -38,6 +38,8 @@ JavaScript is an interpreted, dynamic language, meaning that there is no compila
 
 TypeScript solves this problem by introducing strong types to JavaScript, meaning that a number variable can only be a number, unless it is specifically casted as an other type. You can therefore catch errors in development, directly in your IDE with linting or when transpiling the TypeScript code to native JavaScript.
 
+When using TypeScript, React code becomes TSX code instead of JSX.
+
 It is configured through the `tsconfig.json` file in the `frontend/` folder.
 
 As this part of the codebase has already been configured, we won't go into further details on how TypeScript works, as we do not need to worry about it anymore.
@@ -68,3 +70,67 @@ Modules bundlers such as Webpack allow to combine all your project into a single
 This greatly improves loading times for the client, as well as general performances.
 
 To read more on the topic of minifization, visit [this CloudFlare article](https://www.cloudflare.com/fr-fr/learning/performance/why-minify-javascript-code/).
+
+## Implementation in Nantral-Platform
+
+Whereas a lot of project use a fully featured React app with routing, we only have small components which hook to our static HTML pages, usually on the `<div id="root"></div>` element of the page.
+
+The code of each component is located in `frontend/src/`.
+
+While React does not impose a file structure like Django, we try to split the React code in multiple .tsx files, by keeping one component per file. This allows for better clarity in the codebase, as well as reusability of the components.
+
+For a good example of how a React component should be structured, checkout `clubsList.tsx`.
+
+
+## Writing your first React component
+
+### Setting it all up
+
+Make sure you have downloaded and installed Node.js and NPM. Then, `cd` to `frontend/` and type `npm i` to install the needed packages.
+
+To create a component called `foo`, create the `foo.tsx` file in the `src/` folder. Add the following to the file:
+
+```jsx
+import  *  as  React  from  "react";
+import  ReactDOM, { render } from  "react-dom";
+
+function  Root(props): JSX.Element {
+	return(<h1>Hello World!</h1>);
+}
+
+render(<Root/>, document.getElementById("root"));
+```
+
+To register the file with Webpack, open `src/webpack.config/webpack.common.js` and add `foo: path.join(__dirname,"../src/containers/foo.tsx"),` to the `entry` object.
+
+Then run `npm run watch` to start compiling the React code on every file save.
+
+This will output the compiled JavaScript to the `static/` folder of the project and allow Django to serve the files on page load.
+
+In the HTML page you want your React code to load, add a `<div id="root"></div>` element to where you want your component to load, and the following snippet at the bottom of the page.
+```html
+{% block script %}
+<script  src='{% static "js/foo.js" %}'></script>
+{% endblock %}
+```
+
+If you now try to load this page through Django, you should see a Hello World! where your div was added.
+
+
+## Guidelines
+
+### Formatting
+
+For maintainability and clarity, please use the integrated formatter in VSCode to format your React documents before pushing them. This avoids large git diffs consisting only of tab changes.
+
+### Typing
+
+Use TypeScript to its maximum. Every API call should expect a specific JSON format, and therefore a JavaScript object with a clear interface. Use [this website](https://quicktype.io/typescript) to convert JSON to a TypeScript interface.
+
+### Structure
+
+Try to keep each React component as short as possible and keep one component per `.tsx` file. Use eventsView as an example.
+
+### Syntax
+
+While React supports class based components, the future of React is functional, thus use functions as much as possible.
