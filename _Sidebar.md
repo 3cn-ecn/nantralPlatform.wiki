@@ -1,1 +1,0 @@
-The Nantral Platform team
